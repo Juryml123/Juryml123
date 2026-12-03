@@ -367,6 +367,11 @@
       "name": "C# Basic Certificate",
       "issuer": "HackerRank",
       "image": "assets\\images\\certificates\\Csharp.png"
+    },
+    {
+      "name": "Data Analysis",
+      "issuer": "freeCodeCamp",
+      "image": "assets\\images\\certificates\\Data Analysis with Python.png"
     }
   ],
   "home": {
