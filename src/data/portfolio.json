@@ -91,7 +91,7 @@
           "title": "Cadetship — Carmen Copper Corporation",
           "badge": "Cadetship",
           "badgeClass": "badge-mech",
-          "image": "assets/images/ojt/1.jpg",
+          "image": "",
           "description": "Updated card description for verification.",
           "tags": [
             "Mining Operations",
@@ -339,70 +339,34 @@
   },
   "certificates": [
     {
-      "name": "Edited Certificate Test",
-      "issuer": "Updated Issuer",
-      "image": "assets/images/ojt/1.jpg"
-    },
-    {
-      "name": "Analyze Data with Python",
-      "issuer": "Codecademy"
-    },
-    {
-      "name": "Big Data",
-      "issuer": "IBM / Cognitive Class"
-    },
-    {
-      "name": "Build Python Web Apps with Flask",
-      "issuer": "Codecademy"
-    },
-    {
-      "name": "C# Basic Certificate",
-      "issuer": "HackerRank"
-    },
-    {
-      "name": "Python Basic Certificate",
-      "issuer": "HackerRank"
-    },
-    {
-      "name": "Postman API Fundamentals Student Expert",
-      "issuer": "Postman"
-    },
-    {
-      "name": "Learn Basic Statistics with Python",
-      "issuer": "Codecademy"
-    },
-    {
-      "name": "Visualize Data with Python",
-      "issuer": "Codecademy"
-    },
-    {
-      "name": "Programming for Intermediate Users Using Python",
-      "issuer": "DICT Philippines"
-    },
-    {
-      "name": "Basic Level of Software Engineering (ICT018)",
-      "issuer": "DICT Philippines"
-    },
-    {
-      "name": "Python Programming (Basic)",
-      "issuer": "DICT Philippines"
-    },
-    {
-      "name": "GDSC-CTU Member Certificate",
-      "issuer": "Google Developer Student Clubs — CTU"
-    },
-    {
-      "name": "Safety Certificate",
-      "issuer": "Industrial / Workplace Safety"
-    },
-    {
-      "name": "OJT Grade Certificate",
-      "issuer": "University / Training Program"
-    },
-    {
       "name": "Risk Analysis for Project Management",
       "issuer": "University of the Philippines Open University",
       "image": "assets\\images\\certificates\\RISK ANALYSIS.jpeg"
+    },
+    {
+      "name": "Data Analysis with Python",
+      "issuer": "Cognitive Class & IBM Developer Skills Network",
+      "image": "assets\\images\\certificates\\IBMs.png"
+    },
+    {
+      "name": "Python Basic Certificate",
+      "issuer": "HackerRank",
+      "image": "assets\\images\\certificates\\hackerrank.png"
+    },
+    {
+      "name": "Cadetship Training Completion",
+      "issuer": "Carmen Copper Corporation",
+      "image": "assets\\images\\certificates\\Cadetship.png"
+    },
+    {
+      "name": "Build Python Web Apps with Flask",
+      "issuer": "DICT Philippines",
+      "image": "assets\\images\\certificates\\flask.png"
+    },
+    {
+      "name": "C# Basic Certificate",
+      "issuer": "HackerRank",
+      "image": "assets\\images\\certificates\\Csharp.png"
     }
   ],
   "home": {
