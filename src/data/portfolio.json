@@ -1,0 +1,508 @@
+{
+  "profile": {
+    "name": "Jhoremil C. Cabrillos",
+    "logo": "JCC",
+    "logoMark": ".",
+    "role": "Mechanical Engineer · Software Learner · Cebu, Philippines",
+    "location": "Cebu, Philippines",
+    "skills": [
+      "Python",
+      "Java Spring Boot",
+      "C#",
+      "Flask",
+      "REST APIs",
+      "Data Analysis",
+      "AutoCAD",
+      "Mechanical Design",
+      "Machine Maintenance",
+      "SQL"
+    ]
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "Mechanical",
+      "path": "/mechanical"
+    },
+    {
+      "label": "Software",
+      "path": "/software"
+    },
+    {
+      "label": "Academic",
+      "path": "/academic"
+    },
+    {
+      "label": "Certificates",
+      "path": "/certificates"
+    }
+  ],
+  "stats": [
+    {
+      "value": "3+",
+      "label": "Engineering Projects"
+    },
+    {
+      "value": "4+",
+      "label": "Software Projects"
+    },
+    {
+      "value": "15+",
+      "label": "Certifications"
+    },
+    {
+      "value": "2",
+      "label": "Programming Languages"
+    }
+  ],
+  "pageContent": {
+    "mechanical": {
+      "eyebrow": "Mechanical Engineering",
+      "title": "Field Work & Engineering Projects",
+      "description": "Real-world engineering experience from cadetship, on-the-job training, and hands-on industrial work in copper mining operations and manufacturing environments.",
+      "filters": [
+        {
+          "label": "All",
+          "value": "all"
+        },
+        {
+          "label": "Cadetship",
+          "value": "cadetship"
+        },
+        {
+          "label": "OJT",
+          "value": "ojt"
+        },
+        {
+          "label": "Engineering Tools",
+          "value": "tools"
+        },
+        {
+          "label": "Academic",
+          "value": "academic"
+        }
+      ],
+      "projects": [
+        {
+          "id": "carmen-copper-cadetship",
+          "title": "Cadetship — Carmen Copper Corporation",
+          "badge": "Cadetship",
+          "badgeClass": "badge-mech",
+          "image": "assets/images/ojt/1.jpg",
+          "description": "Updated card description for verification.",
+          "tags": [
+            "Mining Operations",
+            "Equipment Maintenance",
+            "Field Engineering",
+            "Safety"
+          ],
+          "filters": [
+            "cadetship"
+          ]
+        },
+        {
+          "id": "pulley-viability-finder",
+          "title": "Pulley Viability Finder",
+          "badge": "Engineering Tool",
+          "badgeClass": "badge-mech",
+          "image": "assets/images/ccc/pulleycover.png",
+          "imageAlt": "Screenshot of Pulley Viability Finder web application",
+          "description": "Custom web application developed during my cadetship at Carmen Copper Corporation to assess belt conveyor pulley conditions using profile measurement data. Includes a CMS interface and database of pulley specifications.",
+          "tags": [
+            "HTML/CSS/JS",
+            "JSON Database",
+            "CSV Analysis",
+            "Mining"
+          ],
+          "filters": [
+            "tools"
+          ]
+        },
+        {
+          "id": "shotblast-dismantling",
+          "title": "OJT — Shotblast Machinery Dismantling",
+          "badge": "OJT",
+          "badgeClass": "badge-mech",
+          "image": "assets/images/shotblast/cover.png",
+          "imageAlt": "Photo of Shotblast Machinery No.4",
+          "description": "Documented and participated in the systematic dismantling procedure of shotblast machinery No.4. Developed step-by-step safety procedures and technical documentation for the maintenance team.",
+          "tags": [
+            "Machine Maintenance",
+            "Safety Procedures",
+            "Technical Documentation"
+          ],
+          "filters": [
+            "ojt"
+          ]
+        },
+        {
+          "id": "bsmech-thesis",
+          "title": "BS Mechanical Engineering Thesis",
+          "badge": "Thesis",
+          "badgeClass": "badge-acad",
+          "image": "assets/images/thesis/cover.jpg",
+          "imageAlt": "BS Mechanical Engineering Thesis",
+          "description": "Final undergraduate thesis representing the completion of the BSMEch degree. Original research and engineering design work — the culmination of four-plus years of mechanical engineering study.",
+          "tags": [
+            "Research",
+            "Engineering Design",
+            "BSMEch"
+          ],
+          "filters": [
+            "academic"
+          ]
+        },
+        {
+          "id": "railing-replacement",
+          "title": "OJT — Replacement of Damaged Railings — Shotblast",
+          "badge": "OJT",
+          "badgeClass": "badge-mech",
+          "image": "assets/images/shotblast/railingscover.png",
+          "imageAlt": "Photo of damaged railings on Shotblast No.4",
+          "description": "Engineering report documenting the assessment, planning, and execution of railing replacement on the Shotblast No.4 unit. Involved material specification, safety compliance review, and post-installation inspection.",
+          "tags": [
+            "Structural Repair",
+            "Safety Compliance",
+            "Engineering Report"
+          ],
+          "filters": [
+            "ojt"
+          ]
+        },
+        {
+          "id": "four-bees-engineering",
+          "title": "Four Bees Engineering Services — Completion Report",
+          "badge": "Academic Project",
+          "badgeClass": "badge-acad",
+          "image": "assets/images/4bees/1.png",
+          "imageAlt": "Four Bees Engineering Services Report",
+          "description": "Engineering services project completion report. Covers the design, planning, and execution phases of an academic engineering service task — completed and documented as part of coursework requirements.",
+          "tags": [
+            "Engineering Services",
+            "Project Report",
+            "Coursework"
+          ],
+          "filters": [
+            "academic"
+          ]
+        }
+      ]
+    },
+    "software": {
+      "eyebrow": "Software & Programming",
+      "title": "Code Projects & Development",
+      "description": "Self-taught software development work — from backend microservices in Java Spring Boot to data analysis tools in Python. Built out of curiosity and discipline.",
+      "filters": [
+        {
+          "label": "All",
+          "value": "all"
+        },
+        {
+          "label": "Java",
+          "value": "java"
+        },
+        {
+          "label": "Python",
+          "value": "python"
+        },
+        {
+          "label": "Web",
+          "value": "web"
+        }
+      ],
+      "projects": [
+        {
+          "id": "bank-ledger-microservice",
+          "title": "Bank Ledger Microservice",
+          "badge": "Java · Spring Boot",
+          "badgeClass": "badge-soft",
+          "image": "",
+          "description": "RESTful microservice for time deposit (TD) account management. Handles TD account creation, deposit transactions, maturity calculations, and integrates with pricing and product mapping APIs.",
+          "tags": [
+            "Java",
+            "Spring Boot",
+            "Maven",
+            "REST API",
+            "Microservices"
+          ],
+          "filters": [
+            "java"
+          ]
+        },
+        {
+          "id": "open-td-debugging",
+          "title": "Open TD Microservice — Debugging Assessment",
+          "badge": "Debugging · Assessment",
+          "badgeClass": "badge-soft",
+          "image": "",
+          "description": "Backend assessment task involving debugging a Java Spring Boot microservice for opening time deposit accounts. Identified and resolved bugs across controller, service, and repository layers.",
+          "tags": [
+            "Java",
+            "Spring Boot",
+            "Debugging",
+            "Backend"
+          ],
+          "filters": [
+            "java"
+          ]
+        },
+        {
+          "id": "python-data-analysis",
+          "title": "Python Data Analysis Projects",
+          "badge": "Python · Data",
+          "badgeClass": "badge-soft",
+          "image": "",
+          "description": "Collection of data analysis and visualization projects completed through IBM certifications. Covers data cleaning, statistical analysis, and visualization using pandas, numpy, and matplotlib.",
+          "tags": [
+            "Python",
+            "Pandas",
+            "NumPy",
+            "Matplotlib",
+            "IBM"
+          ],
+          "filters": [
+            "python"
+          ]
+        },
+        {
+          "id": "flask-web-app",
+          "title": "Flask Web Application",
+          "badge": "Python · Flask",
+          "badgeClass": "badge-soft",
+          "image": "",
+          "description": "Python web application development using Flask framework. Built as part of Codecademy’s “Build Python Web Apps with Flask” course — covers routing, templates, forms, and basic database interactions.",
+          "tags": [
+            "Python",
+            "Flask",
+            "HTML/CSS",
+            "Jinja2"
+          ],
+          "filters": [
+            "python",
+            "web"
+          ]
+        }
+      ]
+    },
+    "academic": {
+      "eyebrow": "Academic",
+      "title": "Thesis, School Projects & Certificates",
+      "description": "Academic work from BS Mechanical Engineering including thesis research, engineering service projects, and a growing collection of professional development certificates.",
+      "projects": [
+        {
+          "id": "bsmech-thesis",
+          "title": "BS Mechanical Engineering Thesis",
+          "badge": "Thesis",
+          "badgeClass": "badge-acad",
+          "image": "assets/images/thesis/cover.jpg",
+          "imageAlt": "BS Mechanical Engineering Thesis",
+          "description": "Final undergraduate thesis representing the completion of the BSMEch degree. Original research and engineering design work — the culmination of four-plus years of mechanical engineering study.",
+          "tags": [
+            "Research",
+            "Engineering Design",
+            "BSMEch"
+          ]
+        },
+        {
+          "id": "four-bees-engineering",
+          "title": "Four Bees Engineering Services — Completion Report",
+          "badge": "Academic Project",
+          "badgeClass": "badge-acad",
+          "image": "assets/images/4bees/1.png",
+          "imageAlt": "Four Bees Engineering Services Report",
+          "description": "Engineering services project completion report. Covers the design, planning, and execution phases of an academic engineering service task — completed and documented as part of coursework requirements.",
+          "tags": [
+            "Engineering Services",
+            "Project Report",
+            "Coursework"
+          ]
+        },
+        {
+          "id": "ojt-report",
+          "title": "On-the-Job Training",
+          "badge": "OJT Report",
+          "badgeClass": "badge-acad",
+          "image": "assets/images/ojt/3.jpg",
+          "imageAlt": "On-the-Job Training Report",
+          "description": "Comprehensive OJT report documenting weekly activities, learnings, and outputs during industrial training. Includes detailed weekly logs, accomplishments, and supervisor evaluations.",
+          "tags": [
+            "OJT Documentation",
+            "Weekly Reports",
+            "Industrial Training"
+          ]
+        }
+      ]
+    }
+  },
+  "certificates": [
+    {
+      "name": "Edited Certificate Test",
+      "issuer": "Updated Issuer",
+      "image": "assets/images/ojt/1.jpg"
+    },
+    {
+      "name": "Analyze Data with Python",
+      "issuer": "Codecademy"
+    },
+    {
+      "name": "Big Data",
+      "issuer": "IBM / Cognitive Class"
+    },
+    {
+      "name": "Build Python Web Apps with Flask",
+      "issuer": "Codecademy"
+    },
+    {
+      "name": "C# Basic Certificate",
+      "issuer": "HackerRank"
+    },
+    {
+      "name": "Python Basic Certificate",
+      "issuer": "HackerRank"
+    },
+    {
+      "name": "Postman API Fundamentals Student Expert",
+      "issuer": "Postman"
+    },
+    {
+      "name": "Learn Basic Statistics with Python",
+      "issuer": "Codecademy"
+    },
+    {
+      "name": "Visualize Data with Python",
+      "issuer": "Codecademy"
+    },
+    {
+      "name": "Programming for Intermediate Users Using Python",
+      "issuer": "DICT Philippines"
+    },
+    {
+      "name": "Basic Level of Software Engineering (ICT018)",
+      "issuer": "DICT Philippines"
+    },
+    {
+      "name": "Python Programming (Basic)",
+      "issuer": "DICT Philippines"
+    },
+    {
+      "name": "GDSC-CTU Member Certificate",
+      "issuer": "Google Developer Student Clubs — CTU"
+    },
+    {
+      "name": "Safety Certificate",
+      "issuer": "Industrial / Workplace Safety"
+    },
+    {
+      "name": "OJT Grade Certificate",
+      "issuer": "University / Training Program"
+    },
+    {
+      "name": "Risk Analysis for Project Management",
+      "issuer": "University of the Philippines Open University",
+      "image": "assets\\images\\certificates\\RISK ANALYSIS.jpeg"
+    }
+  ],
+  "home": {
+    "hero": {
+      "availableLabel": "Available for opportunities",
+      "titleLines": [
+        "Jhoremil C.",
+        "Cabrillos"
+      ],
+      "description": "Mechanical Engineer with a passion for software development — bridging the physical and digital worlds one project at a time.",
+      "tags": [
+        "⚙️ Mechanical Engineering",
+        "💻 Self-taught Developer",
+        "🎓 BSMEch Graduate",
+        "📍 Cebu, Philippines"
+      ]
+    },
+    "about": {
+      "image": "assets/images/profile.jpeg",
+      "imageAlt": "Photo of Jhoremil Cabrillos",
+      "label": "About Me",
+      "titleLines": [
+        "Engineer who",
+        "codes, by choice."
+      ],
+      "paragraphs": [
+        "I'm a Mechanical Engineering graduate who became fascinated with software development during my academic journey. What started as curiosity turned into a serious pursuit — earning certifications in Python, Java Spring Boot, data analysis, and more.",
+        "My professional experience as a Cadet Engineer at Carmen Copper Corporation gave me hands-on exposure to industrial machinery, maintenance operations, and real-world engineering problem-solving. I believe the best engineers today understand both hardware and software."
+      ],
+      "linkLabel": "See Academic Work",
+      "linkPath": "/academic"
+    },
+    "featured": {
+      "label": "Featured Work",
+      "title": "Selected Projects",
+      "description": "A snapshot across all three domains — engineering, software, and academia.",
+      "links": [
+        {
+          "label": "All Mechanical Projects",
+          "path": "/mechanical"
+        },
+        {
+          "label": "All Software Projects",
+          "path": "/software"
+        }
+      ]
+    },
+    "primaryAction": {
+      "label": "View Projects",
+      "path": "/mechanical"
+    },
+    "secondaryAction": {
+      "label": "About Me",
+      "target": "about"
+    }
+  },
+  "ui": {
+    "mainNavigationLabel": "Main navigation",
+    "footerNavigationLabel": "Footer navigation",
+    "homeLinkLabelSuffix": "home",
+    "openNavigationLabel": "Open navigation",
+    "closeNavigationLabel": "Close navigation",
+    "filterProjectsLabel": "Filter projects",
+    "viewProjectLabel": "View Project",
+    "footerCopyrightTemplate": "© {year} {name}. Built with React.",
+    "titleSeparator": " — ",
+    "portfolioTitle": "Portfolio",
+    "academicProjectsLabel": "Academic Projects",
+    "academicProjectsTitle": "School & University Work",
+    "certificationsLabel": "Certifications",
+    "professionalDevelopmentTitle": "Professional Development",
+    "certificationsDescription": "Self-directed learning and certifications spanning data analysis, software development, and engineering — earned through IBM, Codecademy, DICT, and others.",
+    "projectNotFoundTitle": "Project not found",
+    "projectNotFoundDescription": "No project with that ID exists yet.",
+    "backHomeLabel": "Back to Home",
+    "missingImageHint": "Add images to the project's images list in projectDetails.json.",
+    "galleryImagesLabel": "Project images",
+    "galleryImageLabelTemplate": "Show project image {number}",
+    "projectPreviewAltTemplate": "{title} — preview",
+    "backToLabel": "Back to",
+    "overviewLabel": "Overview",
+    "responsibilitiesLabel": "Key Responsibilities & Activities",
+    "projectDetailsLabel": "Project Details",
+    "technologiesLabel": "Technologies & Skills",
+    "filesAndLinksLabel": "Files & Links"
+  },
+  "certificatePage": {
+    "eyebrow": "Certificate Gallery",
+    "title": "Professional Certificates",
+    "description": "Browse certificates and credentials. Add an image path to a certificate record in the CMS to display its image here.",
+    "noImageLabel": "Certificate image not added yet.",
+    "viewImageLabel": "Open full-size certificate",
+    "viewImageAriaLabelTemplate": "View {name} full size",
+    "closeImageLabel": "Close certificate preview",
+    "imageAltTemplate": "{name} certificate image",
+    "viewCertificatesLinkLabel": "View Certificate Gallery"
+  },
+  "featuredProjectIds": [
+    "pulley-viability-finder",
+    "bank-ledger-microservice",
+    "bsmech-thesis"
+  ]
+}

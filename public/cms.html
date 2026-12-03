@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10141d" />
+    <title>Portfolio CMS</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, "Segoe UI", sans-serif;
+        background: #10141d;
+        color: #eef1f7;
+        font-synthesis: none;
+        --panel: #191f2a;
+        --border: #2a3342;
+        --muted: #9aa5b7;
+        --accent: #e8a045;
+        --danger: #ff8e8e;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: #10141d; line-height: 1.55; }
+      button, input, select, textarea { font: inherit; }
+      button { cursor: pointer; }
+      a { color: var(--accent); }
+      .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 64px; }
+      header { margin-bottom: 28px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+      h2 { margin-bottom: 10px; font-size: 1.2rem; }
+      h3 { margin-bottom: 8px; }
+      p, .hint { color: var(--muted); }
+      .panel { margin: 18px 0; padding: 22px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; }
+      .upload-grid, .form-grid, .editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .upload-card { padding: 16px; border: 1px solid var(--border); border-radius: 10px; }
+      label { display: block; margin-bottom: 6px; font-weight: 650; }
+      input, select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        color: #eef1f7;
+        background: #111722;
+        border: 1px solid #354153;
+        border-radius: 7px;
+      }
+      input[type="file"] { padding: 8px; }
+      textarea { min-height: 90px; resize: vertical; }
+      .json-editor { min-height: 480px; font: 13px/1.5 Consolas, monospace; tab-size: 2; }
+      .field { margin-bottom: 14px; }
+      .full { grid-column: 1 / -1; }
+      .hint { margin: 6px 0 0; font-size: 0.88rem; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .list-actions { display: flex; flex-shrink: 0; gap: 8px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 9px 14px;
+        color: #11151c;
+        background: var(--accent);
+        border: 0;
+        border-radius: 7px;
+        font-weight: 700;
+      }
+      .button.secondary { color: #e6ebf4; background: #293242; border: 1px solid #3a4659; }
+      .button.danger { color: #fff; background: #762f39; }
+      .button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .status { min-height: 1.5em; margin: 12px 0 0; color: var(--muted); }
+      .status.error { color: var(--danger); }
+      .status.success { color: #88d5a5; }
+      .list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+      .list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #111722; border: 1px solid var(--border); border-radius: 8px; }
+      .list li span { overflow-wrap: anywhere; }
+      .list li[draggable="true"] { cursor: grab; }
+      .list li.dragging { opacity: 0.45; }
+      .list li.drag-over { background: #27251f; border-color: var(--accent); }
+      .list li.drag-over:not(.drop-after) { box-shadow: inset 0 3px var(--accent); }
+      .list li.drag-over.drop-after { box-shadow: inset 0 -3px var(--accent); }
+      .list-actions { flex-wrap: wrap; }
+      .list .button { min-height: 32px; padding: 5px 9px; font-size: 0.84rem; }
+      .list .move-button { min-width: 34px; padding-inline: 8px; }
+      details { margin-top: 16px; }
+      summary { cursor: pointer; font-weight: 700; }
+      .hidden { display: none !important; }
+      .notice { padding: 12px 14px; color: #f0dcbf; background: #362c20; border: 1px solid #5a452b; border-radius: 8px; }
+      code { color: #f3c982; }
+      @media (max-width: 720px) {
+        .shell { width: min(100% - 22px, 1120px); padding-top: 22px; }
+        .panel { padding: 16px; }
+        .upload-grid, .form-grid, .editor-grid { grid-template-columns: 1fr; }
+        .json-editor { min-height: 360px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Portfolio CMS</h1>
+        <p>Import your current portfolio JSON, make changes, and download replacement files.</p>
+        <p class="notice">
+          This is a local, browser-only editor. It does not write to the project folder directly.
+          After exporting, replace the files in <code>src/data/</code> and rebuild the portfolio.
+        </p>
+      </header>
+
+      <section class="panel" aria-labelledby="import-heading">
+        <h2 id="import-heading">1. Import current data</h2>
+        <p>Select both JSON files from <code>src/data/</code>. They are read locally in your browser.</p>
+        <div class="upload-grid">
+          <div class="upload-card">
+            <label for="portfolioFile">portfolio.json</label>
+            <input id="portfolioFile" type="file" accept=".json,application/json" />
+            <p id="portfolioFileStatus" class="status">No file loaded.</p>
+          </div>
+          <div class="upload-card">
+            <label for="projectsFile">projectDetails.json</label>
+            <input id="projectsFile" type="file" accept=".json,application/json" />
+            <p id="projectsFileStatus" class="status">No file loaded.</p>
+          </div>
+        </div>
+        <p id="globalStatus" class="status" role="status" aria-live="polite">
+          Import both files to enable editing and export.
+        </p>
+      </section>
+
+      <div id="cmsWorkspace" class="hidden">
+        <section class="panel" aria-labelledby="certificate-heading">
+          <h2 id="certificate-heading">2. Manage certificates</h2>
+          <p>Edit certificate details, or drag entries / use the arrow controls to change their display order.</p>
+          <ul id="certificateList" class="list" aria-label="Current certificates"></ul>
+          <h3 id="certificateFormHeading">Add certificate</h3>
+          <form id="certificateForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="certificateName">Certificate name</label>
+                <input id="certificateName" name="name" required />
+              </div>
+              <div class="field">
+                <label for="certificateIssuer">Issuer</label>
+                <input id="certificateIssuer" name="issuer" required />
+              </div>
+              <div class="field full">
+                <label for="certificateImage">Certificate image path (optional)</label>
+                <input
+                  id="certificateImage"
+                  name="image"
+                  placeholder="assets/images/certificates/my-certificate.jpg"
+                />
+                <p class="hint">Copy the image into <code>public/assets/</code>, then enter its site-relative path here.</p>
+              </div>
+            </div>
+            <input id="certificateOriginalName" name="originalName" type="hidden" />
+            <div class="actions">
+              <button id="certificateSubmit" class="button" type="submit">Add certificate</button>
+              <button id="certificateCancelEdit" class="button secondary hidden" type="button">Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">3. Manage projects and experiences</h2>
+          <p>Select an entry to edit its card and matching detail page. Drag entries or use the arrow controls to reorder within each page. Entries shown on multiple pages are listed for each page.</p>
+          <ul id="projectList" class="list" aria-label="Current projects and experiences"></ul>
+          <h3 id="projectFormHeading">Add project / experience</h3>
+          <form id="projectForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="projectPage">Portfolio page</label>
+                <select id="projectPage" name="page" required></select>
+              </div>
+              <div class="field">
+                <label for="projectId">ID (leave blank to generate from title)</label>
+                <input id="projectId" name="id" placeholder="my-new-experience" />
+                <p class="hint">IDs are locked while editing so existing project links stay valid.</p>
+              </div>
+              <div class="field">
+                <label for="projectTitle">Title</label>
+                <input id="projectTitle" name="title" required />
+              </div>
+              <div class="field">
+                <label for="projectDetailTitle">Detail page title</label>
+                <input id="projectDetailTitle" name="detailTitle" />
+              </div>
+              <div class="field">
+                <label for="projectSubtitle">Detail page subtitle</label>
+                <input id="projectSubtitle" name="subtitle" required />
+              </div>
+              <div class="field">
+                <label for="projectBadge">Card badge</label>
+                <input id="projectBadge" name="badge" placeholder="Experience" required />
+              </div>
+              <div class="field">
+                <label for="projectBadgeClass">Badge style</label>
+                <select id="projectBadgeClass" name="badgeClass">
+                  <option value="badge-mech">Mechanical / blue</option>
+                  <option value="badge-soft">Software / amber</option>
+                  <option value="badge-acad">Academic / green</option>
+                  <option value="badge-cert">Other / purple</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="projectCategoryLabel">Detail category label</label>
+                <input id="projectCategoryLabel" name="categoryLabel" placeholder="Professional Experience" required />
+              </div>
+              <div class="field">
+                <label for="projectFilters">Filter values (comma-separated)</label>
+                <input id="projectFilters" name="filters" placeholder="cadetship, field-work" />
+                <p class="hint">Use an existing filter value on the selected page, or add that value to its filters in portfolio.json.</p>
+              </div>
+              <div class="field full">
+                <label for="projectCardDescription">Card description</label>
+                <textarea id="projectCardDescription" name="cardDescription" required></textarea>
+              </div>
+              <div class="field">
+                <label for="projectImage">Card image path</label>
+                <input id="projectImage" name="image" placeholder="assets/images/my-experience/cover.jpg" />
+                <p class="hint">Copy the image into <code>public/assets/</code>; enter its site-relative path here.</p>
+              </div>
+              <div class="field">
+                <label for="projectImageAlt">Card image description</label>
+                <input id="projectImageAlt" name="imageAlt" />
+              </div>
+              <div class="field full">
+                <label for="projectDescription">Detail page overview</label>
+                <textarea id="projectDescription" name="description" required></textarea>
+              </div>
+              <div class="field">
+                <label for="projectResponsibilities">Responsibilities (one per line)</label>
+                <textarea id="projectResponsibilities" name="responsibilities"></textarea>
+              </div>
+              <div class="field">
+                <label for="projectTechnologies">Technologies and skills (comma-separated)</label>
+                <textarea id="projectTechnologies" name="technologies"></textarea>
+              </div>
+              <div class="field">
+                <label for="projectTags">Card tags (comma-separated)</label>
+                <textarea id="projectTags" name="tags"></textarea>
+              </div>
+              <div class="field">
+                <label for="projectMeta">Project details (one Key: Value per line)</label>
+                <textarea id="projectMeta" name="meta" placeholder="Role: Engineer&#10;Status: Completed"></textarea>
+              </div>
+              <div class="field">
+                <label for="projectImages">Detail image paths (one per line)</label>
+                <textarea id="projectImages" name="images" placeholder="assets/images/my-experience/1.jpg"></textarea>
+              </div>
+              <div class="field">
+                <label for="projectFiles">File links (one Label | path per line)</label>
+                <textarea id="projectFiles" name="files" placeholder="Download report | assets/project-files/report.pdf"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="projectSubmit" class="button" type="submit">Add project / experience</button>
+              <button id="projectCancelEdit" class="button secondary hidden" type="button">Cancel edit</button>
+              <button id="projectDelete" class="button danger hidden" type="button">Delete project / experience</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="editor-heading">
+          <h2 id="editor-heading">4. Edit or remove any existing content</h2>
+          <p>These editors contain the complete data files. Edit the JSON directly, then apply before exporting.</p>
+          <div class="editor-grid">
+            <div class="field">
+              <label for="portfolioEditor">portfolio.json</label>
+              <textarea id="portfolioEditor" class="json-editor" spellcheck="false"></textarea>
+              <button id="applyPortfolio" class="button secondary" type="button">Apply portfolio JSON</button>
+            </div>
+            <div class="field">
+              <label for="projectsEditor">projectDetails.json</label>
+              <textarea id="projectsEditor" class="json-editor" spellcheck="false"></textarea>
+              <button id="applyProjects" class="button secondary" type="button">Apply project details JSON</button>
+            </div>
+          </div>
+          <p id="editorStatus" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="export-heading">
+          <h2 id="export-heading">5. Export replacement JSON files</h2>
+          <p>Download both files, replace the matching files under <code>src/data/</code>, then run <code>npm run build</code>.</p>
+          <div class="actions">
+            <button id="exportPortfolio" class="button" type="button">Download portfolio.json</button>
+            <button id="exportProjects" class="button" type="button">Download projectDetails.json</button>
+          </div>
+          <p id="exportStatus" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      (() => {
+        let portfolioData = null;
+        let projectDetailsData = null;
+        let editingCertificateName = null;
+        let editingProject = null;
+
+        const byId = (id) => document.getElementById(id);
+        const portfolioFileInput = byId('portfolioFile');
+        const projectsFileInput = byId('projectsFile');
+        const workspace = byId('cmsWorkspace');
+
+        function setStatus(element, message, type = '') {
+          element.textContent = message;
+          element.className = `status${type ? ` ${type}` : ''}`;
+        }
+
+        function validatePortfolio(value) {
+          if (!value || typeof value !== 'object' || Array.isArray(value)) {
+            throw new Error('portfolio.json must contain a JSON object.');
+          }
+          if (!value.profile || typeof value.profile !== 'object') {
+            throw new Error('portfolio.json is missing its profile object.');
+          }
+          if (!value.pageContent || typeof value.pageContent !== 'object') {
+            throw new Error('portfolio.json is missing its pageContent object.');
+          }
+          if (!Array.isArray(value.certificates)) {
+            throw new Error('portfolio.json must contain a certificates array.');
+          }
+          Object.entries(value.pageContent).forEach(([page, content]) => {
+            if (!content || !Array.isArray(content.projects)) {
+              throw new Error(`The page "${page}" must contain a projects array.`);
+            }
+          });
+          return value;
+        }
+
+        function validateProjects(value) {
+          if (!Array.isArray(value)) {
+            throw new Error('projectDetails.json must contain a JSON array.');
+          }
+          const ids = new Set();
+          value.forEach((project, index) => {
+            if (!project || typeof project !== 'object' || !project.id || !project.title) {
+              throw new Error(`Project ${index + 1} needs an id and title.`);
+            }
+            if (ids.has(project.id)) {
+              throw new Error(`Duplicate project ID: ${project.id}`);
+            }
+            ids.add(project.id);
+          });
+          return value;
+        }
+
+        function renderEditors() {
+          byId('portfolioEditor').value = JSON.stringify(portfolioData, null, 2);
+          byId('projectsEditor').value = JSON.stringify(projectDetailsData, null, 2);
+          renderCertificates();
+          renderPageOptions();
+          renderProjects();
+          workspace.classList.remove('hidden');
+          byId('globalStatus').textContent = 'Both files are loaded. Your edits are held in this browser until you download them.';
+        }
+
+        function moveItem(items, fromIndex, toIndex) {
+          if (
+            fromIndex < 0 ||
+            fromIndex >= items.length ||
+            toIndex < 0 ||
+            toIndex >= items.length ||
+            fromIndex === toIndex
+          ) return false;
+          const [item] = items.splice(fromIndex, 1);
+          items.splice(toIndex, 0, item);
+          return true;
+        }
+
+        function moveCertificate(fromIndex, toIndex) {
+          if (!moveItem(portfolioData.certificates, fromIndex, toIndex)) return;
+          renderEditors();
+          setStatus(byId('editorStatus'), 'Certificate display order updated.', 'success');
+        }
+
+        function moveProject(pageKey, fromIndex, toIndex) {
+          if (!moveItem(portfolioData.pageContent[pageKey].projects, fromIndex, toIndex)) return;
+          renderEditors();
+          setStatus(byId('editorStatus'), `Project order updated for ${portfolioData.pageContent[pageKey].eyebrow || pageKey}.`, 'success');
+        }
+
+        function handleDrop(event, kind, pageKey, targetIndex) {
+          event.preventDefault();
+          try {
+            const payload = JSON.parse(event.dataTransfer.getData('text/plain'));
+            if (
+              !payload ||
+              !['certificate', 'project'].includes(payload.kind) ||
+              !Number.isInteger(payload.index)
+            ) throw new Error('The dragged item data is invalid.');
+            if (payload.kind !== kind) return;
+            if (kind === 'project' && payload.pageKey !== pageKey) {
+              setStatus(byId('editorStatus'), 'Projects can be reordered within their current page. Use Edit to move one to another page.', 'error');
+              return;
+            }
+            const items = kind === 'certificate'
+              ? portfolioData.certificates
+              : portfolioData.pageContent[pageKey].projects;
+            if (payload.index < 0 || payload.index >= items.length) {
+              throw new Error('The dragged item is no longer in this list.');
+            }
+            const insertionIndex = targetIndex - (payload.index < targetIndex ? 1 : 0);
+            if (moveItem(items, payload.index, insertionIndex)) {
+              renderEditors();
+              setStatus(byId('editorStatus'), `${kind === 'certificate' ? 'Certificate' : 'Project'} display order updated.`, 'success');
+            }
+          } catch (error) {
+            setStatus(byId('editorStatus'), `Could not reorder item: ${error.message}`, 'error');
+          }
+        }
+
+        function enableDragAndDrop(item, payload, targetIndex) {
+          item.draggable = true;
+          item.addEventListener('dragstart', (event) => {
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', JSON.stringify(payload));
+            item.classList.add('dragging');
+          });
+          item.addEventListener('dragend', () => item.classList.remove('dragging', 'drag-over', 'drop-after'));
+          item.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+            item.classList.add('drag-over');
+            item.classList.toggle('drop-after', event.clientY > item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2);
+          });
+          item.addEventListener('dragleave', (event) => {
+            if (!item.contains(event.relatedTarget)) item.classList.remove('drag-over', 'drop-after');
+          });
+          item.addEventListener('drop', (event) => {
+            const dropIndex = targetIndex + (event.clientY > item.getBoundingClientRect().top + item.getBoundingClientRect().height / 2 ? 1 : 0);
+            item.classList.remove('drag-over', 'drop-after');
+            handleDrop(event, payload.kind, payload.pageKey, dropIndex);
+          });
+        }
+
+        function renderCertificates() {
+          const list = byId('certificateList');
+          list.replaceChildren();
+          portfolioData.certificates.forEach((certificate, index) => {
+            const item = document.createElement('li');
+            const label = document.createElement('span');
+            const actions = document.createElement('div');
+            const edit = document.createElement('button');
+            const moveUp = document.createElement('button');
+            const moveDown = document.createElement('button');
+            const remove = document.createElement('button');
+            enableDragAndDrop(item, { kind: 'certificate', index }, index);
+            label.textContent = `${certificate.name || 'Untitled certificate'} — ${certificate.issuer || 'No issuer'}${certificate.image ? ` — ${certificate.image}` : ''}`;
+            actions.className = 'list-actions';
+            edit.className = 'button secondary';
+            edit.type = 'button';
+            edit.textContent = 'Edit';
+            edit.addEventListener('click', () => editCertificate(index));
+            moveUp.className = 'button secondary move-button';
+            moveUp.type = 'button';
+            moveUp.textContent = '↑';
+            moveUp.title = 'Move up';
+            moveUp.setAttribute('aria-label', `Move ${certificate.name} up`);
+            moveUp.disabled = index === 0;
+            moveUp.addEventListener('click', () => moveCertificate(index, index - 1));
+            moveDown.className = 'button secondary move-button';
+            moveDown.type = 'button';
+            moveDown.textContent = '↓';
+            moveDown.title = 'Move down';
+            moveDown.setAttribute('aria-label', `Move ${certificate.name} down`);
+            moveDown.disabled = index === portfolioData.certificates.length - 1;
+            moveDown.addEventListener('click', () => moveCertificate(index, index + 1));
+            remove.className = 'button danger';
+            remove.type = 'button';
+            remove.textContent = 'Remove';
+            remove.setAttribute('aria-label', `Remove ${certificate.name || 'certificate'}`);
+            remove.addEventListener('click', () => {
+              if (!window.confirm(`Remove "${certificate.name}" from the certificates?`)) return;
+              portfolioData.certificates.splice(index, 1);
+              if (editingCertificateName === certificate.name) resetCertificateForm();
+              renderEditors();
+              setStatus(byId('editorStatus'), 'Certificate removed. Download portfolio.json to keep this change.', 'success');
+            });
+            actions.append(edit, moveUp, moveDown, remove);
+            item.append(label, actions);
+            list.append(item);
+          });
+        }
+
+        function renderProjects() {
+          const list = byId('projectList');
+          list.replaceChildren();
+          Object.entries(portfolioData.pageContent).forEach(([pageKey, page]) => {
+            page.projects.forEach((card, index) => {
+              const item = document.createElement('li');
+              const label = document.createElement('span');
+              const actions = document.createElement('div');
+              const edit = document.createElement('button');
+              const moveUp = document.createElement('button');
+              const moveDown = document.createElement('button');
+              const remove = document.createElement('button');
+              enableDragAndDrop(item, { kind: 'project', pageKey, index }, index);
+              label.textContent = `${page.eyebrow || pageKey} — ${card.title || card.id}`;
+              actions.className = 'list-actions';
+              edit.className = 'button secondary';
+              edit.type = 'button';
+              edit.textContent = 'Edit';
+              edit.addEventListener('click', () => editProject(pageKey, card.id));
+              moveUp.className = 'button secondary move-button';
+              moveUp.type = 'button';
+              moveUp.textContent = '↑';
+              moveUp.title = 'Move up';
+              moveUp.setAttribute('aria-label', `Move ${card.title || card.id} up`);
+              moveUp.disabled = index === 0;
+              moveUp.addEventListener('click', () => moveProject(pageKey, index, index - 1));
+              moveDown.className = 'button secondary move-button';
+              moveDown.type = 'button';
+              moveDown.textContent = '↓';
+              moveDown.title = 'Move down';
+              moveDown.setAttribute('aria-label', `Move ${card.title || card.id} down`);
+              moveDown.disabled = index === page.projects.length - 1;
+              moveDown.addEventListener('click', () => moveProject(pageKey, index, index + 1));
+              remove.className = 'button danger';
+              remove.type = 'button';
+              remove.textContent = 'Remove';
+              remove.setAttribute('aria-label', `Remove ${card.title || card.id} from ${page.eyebrow || pageKey}`);
+              remove.addEventListener('click', () => removeProject(pageKey, index));
+              actions.append(edit, moveUp, moveDown, remove);
+              item.append(label, actions);
+              list.append(item);
+            });
+          });
+        }
+
+        function renderPageOptions() {
+          const select = byId('projectPage');
+          const selected = select.value;
+          select.replaceChildren();
+          Object.entries(portfolioData.pageContent).forEach(([key, page]) => {
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = page.eyebrow || key;
+            select.append(option);
+          });
+          if (selected && portfolioData.pageContent[selected]) select.value = selected;
+        }
+
+        function editProject(pageKey, id) {
+          const page = portfolioData.pageContent[pageKey];
+          const card = page?.projects.find((project) => project.id === id);
+          const detail = projectDetailsData.find((project) => project.id === id);
+          if (!card || !detail) {
+            setStatus(byId('editorStatus'), `Could not find both listing and detail data for "${id}".`, 'error');
+            return;
+          }
+
+          editingProject = { pageKey, id };
+          byId('projectPage').value = pageKey;
+          byId('projectId').value = id;
+          byId('projectId').readOnly = true;
+          byId('projectTitle').value = card.title || '';
+          byId('projectDetailTitle').value = detail.title || '';
+          byId('projectSubtitle').value = detail.subtitle || '';
+          byId('projectBadge').value = card.badge || '';
+          byId('projectBadgeClass').value = card.badgeClass || detail.badgeClass || 'badge-mech';
+          byId('projectCategoryLabel').value = detail.categoryLabel || '';
+          byId('projectFilters').value = (card.filters || []).join(', ');
+          byId('projectCardDescription').value = card.description || '';
+          byId('projectImage').value = card.image || '';
+          byId('projectImageAlt').value = card.imageAlt || '';
+          byId('projectDescription').value = detail.description || '';
+          byId('projectResponsibilities').value = (detail.responsibilities || []).join('\n');
+          byId('projectTechnologies').value = (detail.technologies || []).join(', ');
+          byId('projectTags').value = (card.tags || []).join(', ');
+          byId('projectMeta').value = Object.entries(detail.meta || {})
+            .map(([key, value]) => `${key}: ${value}`)
+            .join('\n');
+          byId('projectImages').value = (detail.images || []).join('\n');
+          byId('projectFiles').value = (detail.files || [])
+            .map((file) => `${file.label} | ${file.href}`)
+            .join('\n');
+          byId('projectFormHeading').textContent = 'Edit project / experience';
+          byId('projectSubmit').textContent = 'Update project / experience';
+          byId('projectCancelEdit').classList.remove('hidden');
+          byId('projectDelete').classList.remove('hidden');
+          setStatus(byId('editorStatus'), `Editing "${card.title}".`, '');
+          byId('projectForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetProjectForm() {
+          editingProject = null;
+          byId('projectForm').reset();
+          byId('projectId').readOnly = false;
+          byId('projectFormHeading').textContent = 'Add project / experience';
+          byId('projectSubmit').textContent = 'Add project / experience';
+          byId('projectCancelEdit').classList.add('hidden');
+          byId('projectDelete').classList.add('hidden');
+        }
+
+        function removeProject(pageKey, index) {
+          const page = portfolioData.pageContent[pageKey];
+          const card = page?.projects[index];
+          if (!card || !window.confirm(`Remove "${card.title}" from ${page.eyebrow || pageKey}?`)) return;
+
+          page.projects.splice(index, 1);
+          const stillListed = Object.values(portfolioData.pageContent)
+            .some((content) => content.projects.some((project) => project.id === card.id));
+          if (!stillListed) {
+            projectDetailsData = projectDetailsData.filter((project) => project.id !== card.id);
+          }
+          if (editingProject?.id === card.id && editingProject.pageKey === pageKey) resetProjectForm();
+          renderEditors();
+          setStatus(byId('editorStatus'), `Removed "${card.title}" from ${page.eyebrow || pageKey}.`, 'success');
+        }
+
+        async function readJsonFile(input, kind) {
+          const file = input.files?.[0];
+          if (!file) return;
+          const status = byId(kind === 'portfolio' ? 'portfolioFileStatus' : 'projectsFileStatus');
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (kind === 'portfolio') {
+              portfolioData = validatePortfolio(parsed);
+              setStatus(status, `Loaded ${file.name}`, 'success');
+            } else {
+              projectDetailsData = validateProjects(parsed);
+              setStatus(status, `Loaded ${file.name}`, 'success');
+            }
+            if (portfolioData && projectDetailsData) renderEditors();
+            else byId('globalStatus').textContent = 'One file loaded. Select the other JSON file to continue.';
+          } catch (error) {
+            setStatus(status, error.message, 'error');
+          }
+        }
+
+        function readEditor(kind) {
+          const editor = byId(kind === 'portfolio' ? 'portfolioEditor' : 'projectsEditor');
+          const parsed = JSON.parse(editor.value);
+          if (kind === 'portfolio') portfolioData = validatePortfolio(parsed);
+          else projectDetailsData = validateProjects(parsed);
+          return parsed;
+        }
+
+        function validateCardDetails() {
+          const detailIds = new Set(projectDetailsData.map((project) => project.id));
+          const missing = Object.values(portfolioData.pageContent)
+            .flatMap((page) => page.projects)
+            .map((project) => project.id)
+            .filter((id) => !detailIds.has(id));
+          if (missing.length) {
+            throw new Error(`Missing project details for: ${[...new Set(missing)].join(', ')}`);
+          }
+        }
+
+        function parseList(value) {
+          return value.split(',').map((item) => item.trim()).filter(Boolean);
+        }
+
+        function parseLines(value) {
+          return value.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+        }
+
+        function parseMetadata(value) {
+          return parseLines(value).reduce((metadata, line) => {
+            const separator = line.indexOf(':');
+            if (separator < 1) throw new Error(`Invalid project detail "${line}". Use Key: Value.`);
+            const key = line.slice(0, separator).trim();
+            const content = line.slice(separator + 1).trim();
+            if (!key || !content) throw new Error(`Invalid project detail "${line}". Use Key: Value.`);
+            metadata[key] = content;
+            return metadata;
+          }, {});
+        }
+
+        function createSlug(value) {
+          return value
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+        }
+
+        function editCertificate(index) {
+          const certificate = portfolioData.certificates[index];
+          editingCertificateName = certificate.name;
+          byId('certificateName').value = certificate.name || '';
+          byId('certificateIssuer').value = certificate.issuer || '';
+          byId('certificateImage').value = certificate.image || '';
+          byId('certificateOriginalName').value = certificate.name || '';
+          byId('certificateFormHeading').textContent = 'Edit certificate';
+          byId('certificateSubmit').textContent = 'Update certificate';
+          byId('certificateCancelEdit').classList.remove('hidden');
+          byId('certificateName').focus();
+          setStatus(byId('editorStatus'), `Editing "${certificate.name}".`, '');
+        }
+
+        function resetCertificateForm() {
+          editingCertificateName = null;
+          byId('certificateForm').reset();
+          byId('certificateOriginalName').value = '';
+          byId('certificateFormHeading').textContent = 'Add certificate';
+          byId('certificateSubmit').textContent = 'Add certificate';
+          byId('certificateCancelEdit').classList.add('hidden');
+        }
+
+        function saveCertificate(event) {
+          event.preventDefault();
+          try {
+            readEditor('portfolio');
+            const form = new FormData(event.currentTarget);
+            const name = String(form.get('name')).trim();
+            const issuer = String(form.get('issuer')).trim();
+            const image = String(form.get('image')).trim();
+            const originalName = String(form.get('originalName')).trim();
+            const existingIndex = originalName
+              ? portfolioData.certificates.findIndex((item) => item.name === originalName)
+              : -1;
+            if (originalName && existingIndex < 0) {
+              throw new Error('The certificate being edited no longer exists. Reload the JSON data.');
+            }
+            if (portfolioData.certificates.some((item, index) =>
+              index !== existingIndex && item.name.toLowerCase() === name.toLowerCase())) {
+              throw new Error('A certificate with that name already exists.');
+            }
+            const certificate = { name, issuer };
+            if (image) certificate.image = image;
+            if (existingIndex >= 0) {
+              portfolioData.certificates[existingIndex] = certificate;
+            } else {
+              portfolioData.certificates.push(certificate);
+            }
+            resetCertificateForm();
+            renderEditors();
+            setStatus(
+              byId('editorStatus'),
+              `${existingIndex >= 0 ? 'Certificate updated' : 'Certificate added'}. Download portfolio.json to keep this change.`,
+              'success',
+            );
+          } catch (error) {
+            setStatus(byId('editorStatus'), error.message, 'error');
+          }
+        }
+
+        function saveProject(event) {
+          event.preventDefault();
+          try {
+            readEditor('portfolio');
+            readEditor('projects');
+            const form = new FormData(event.currentTarget);
+            const pageKey = String(form.get('page'));
+            const page = portfolioData.pageContent[pageKey];
+            const title = String(form.get('title')).trim();
+            const isEditing = Boolean(editingProject);
+            const currentEdit = editingProject;
+            const id = isEditing
+              ? currentEdit.id
+              : String(form.get('id')).trim() || createSlug(title);
+            if (!page) throw new Error('Choose a valid portfolio page.');
+            if (!id) throw new Error('The project title must produce a valid ID.');
+            if (!isEditing && (
+              Object.values(portfolioData.pageContent)
+                .some((content) => content.projects.some((project) => project.id === id)) ||
+              projectDetailsData.some((project) => project.id === id)
+            )) {
+              throw new Error(`The ID "${id}" is already in use.`);
+            }
+
+            const sourcePage = isEditing ? portfolioData.pageContent[currentEdit.pageKey] : null;
+            const sourceIndex = isEditing
+              ? sourcePage?.projects.findIndex((project) => project.id === id)
+              : -1;
+            const existingCard = sourceIndex >= 0 ? sourcePage.projects[sourceIndex] : null;
+            const detailIndex = isEditing
+              ? projectDetailsData.findIndex((project) => project.id === id)
+              : -1;
+            const existingDetail = detailIndex >= 0 ? projectDetailsData[detailIndex] : null;
+            if (isEditing && (!existingCard || !existingDetail)) {
+              throw new Error(`Could not find both listing and detail data for "${id}".`);
+            }
+            if (
+              isEditing &&
+              pageKey !== currentEdit.pageKey &&
+              page.projects.some((project) => project.id === id)
+            ) {
+              throw new Error(`"${title}" is already listed on ${page.eyebrow || pageKey}.`);
+            }
+
+            const badgeClass = String(form.get('badgeClass'));
+            const image = String(form.get('image')).trim();
+            const categoryLabel = String(form.get('categoryLabel')).trim();
+            const metadata = parseMetadata(String(form.get('meta')));
+            if (!metadata.Category) metadata.Category = categoryLabel;
+            const tags = parseList(String(form.get('tags')));
+            const detailImages = parseLines(String(form.get('images')));
+            if (!detailImages.length && image) detailImages.push(image);
+            const card = {
+              ...(existingCard || {}),
+              id,
+              title,
+              badge: String(form.get('badge')).trim(),
+              badgeClass,
+              image,
+              description: String(form.get('cardDescription')).trim(),
+              tags,
+            };
+            const imageAlt = String(form.get('imageAlt')).trim();
+            const filters = parseList(String(form.get('filters')));
+            delete card.imageAlt;
+            delete card.filters;
+            if (imageAlt) card.imageAlt = imageAlt;
+            if (filters.length) card.filters = filters;
+
+            const detail = {
+              ...(existingDetail || {}),
+              id,
+              category: pageKey,
+              categoryLabel,
+              badgeClass,
+              title: String(form.get('detailTitle')).trim() || title,
+              subtitle: String(form.get('subtitle')).trim(),
+              description: String(form.get('description')).trim(),
+              responsibilities: parseLines(String(form.get('responsibilities'))),
+              technologies: parseList(String(form.get('technologies'))),
+              meta: metadata,
+              images: detailImages,
+              files: parseLines(String(form.get('files'))).map((line) => {
+                const separator = line.indexOf('|');
+                if (separator < 1) throw new Error(`Invalid file link "${line}". Use Label | path.`);
+                return {
+                  label: line.slice(0, separator).trim(),
+                  href: line.slice(separator + 1).trim(),
+                };
+              }),
+              backPath: `/${pageKey}`,
+            };
+
+            if (isEditing) {
+              if (pageKey === currentEdit.pageKey) {
+                sourcePage.projects[sourceIndex] = card;
+              } else {
+                sourcePage.projects.splice(sourceIndex, 1);
+                page.projects.push(card);
+              }
+              projectDetailsData[detailIndex] = detail;
+            } else {
+              page.projects.push(card);
+              projectDetailsData.push(detail);
+            }
+            resetProjectForm();
+            renderEditors();
+            setStatus(
+              byId('editorStatus'),
+              `${isEditing ? 'Updated' : 'Added'} "${title}" on ${page.eyebrow || pageKey} and its project details.`,
+              'success',
+            );
+          } catch (error) {
+            setStatus(byId('editorStatus'), error.message, 'error');
+          }
+        }
+
+        function applyEditor(kind) {
+          try {
+            readEditor(kind);
+            if (kind === 'portfolio') renderCertificates();
+            renderPageOptions();
+            renderProjects();
+            setStatus(byId('editorStatus'), `${kind === 'portfolio' ? 'Portfolio' : 'Project details'} JSON applied.`, 'success');
+          } catch (error) {
+            setStatus(byId('editorStatus'), error.message, 'error');
+          }
+        }
+
+        function downloadJson(kind) {
+          try {
+            readEditor('portfolio');
+            readEditor('projects');
+            validateCardDetails();
+            const data = kind === 'portfolio' ? portfolioData : projectDetailsData;
+            const filename = kind === 'portfolio' ? 'portfolio.json' : 'projectDetails.json';
+            const blob = new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.append(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setStatus(byId('exportStatus'), `Downloaded ${filename}. Replace the matching file in src/data/.`, 'success');
+          } catch (error) {
+            setStatus(byId('exportStatus'), error.message, 'error');
+          }
+        }
+
+        portfolioFileInput.addEventListener('change', () => readJsonFile(portfolioFileInput, 'portfolio'));
+        projectsFileInput.addEventListener('change', () => readJsonFile(projectsFileInput, 'projects'));
+        byId('certificateForm').addEventListener('submit', saveCertificate);
+        byId('certificateCancelEdit').addEventListener('click', resetCertificateForm);
+        byId('projectForm').addEventListener('submit', saveProject);
+        byId('projectCancelEdit').addEventListener('click', resetProjectForm);
+        byId('projectDelete').addEventListener('click', () => {
+          if (!editingProject) return;
+          const page = portfolioData.pageContent[editingProject.pageKey];
+          const index = page.projects.findIndex((project) => project.id === editingProject.id);
+          removeProject(editingProject.pageKey, index);
+        });
+        byId('applyPortfolio').addEventListener('click', () => applyEditor('portfolio'));
+        byId('applyProjects').addEventListener('click', () => applyEditor('projects'));
+        byId('exportPortfolio').addEventListener('click', () => downloadJson('portfolio'));
+        byId('exportProjects').addEventListener('click', () => downloadJson('projects'));
+      })();
+    </script>
+  </body>
+</html>
